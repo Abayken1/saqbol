@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:title" content="SaqBol — проверь подработку, прежде чем отдать карту">
+<meta property="og:description" content="Бесплатная проверка объявлений о подработке на признаки вербовки в дропперы. Қазақша · Русский · English.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#00a3c7">
+<title>SaqBol</title>
+<meta name="description" content="SaqBol — проверка подозрительных подработок: признаки вербовки в дропперы, курс за 5 минут, помощь тем, кто уже отдал карту.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday safety tool for students, calm but firm about the law
+   IDEA a suspicious chat message under a teacher's highlighter, with a bank-style risk dial
+   PICTURE the live check: the message with red and gold marks beside a large risk gauge
+   COLOUR Kazakh sky blue band, white ground, flag gold for warnings, signal red for danger, green for safe signs
+   TYPE Unbounded for the brand, titles and score + Golos Text for reading (both Kazakh Cyrillic)
+   LAYOUT laptop: input left, result right, marked text and flags below; phone: title, result, input, bottom tab bar */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#061a21);--ink:light-dark(#0b1f26,#e8f5f9);--muted:light-dark(#4a6470,#9db8c2);--surface:light-dark(#eef8fb,#0c2830);--line:light-dark(#cfe6ec,#1d4350);--sky:#00a3c7;--skyink:#03202a;--gold:light-dark(#f5b800,#ffd24d);--red:light-dark(#d7263d,#ff5a6e);--green:light-dark(#12805c,#4cc79a);--amber:light-dark(#c77700,#ffb547)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,.brand,.score{font-family:Unbounded,"Golos Text",system-ui,sans-serif;letter-spacing:-.02em}
+html[lang=kk] h1,html[lang=kk] h2,html[lang=kk] h3,html[lang=kk] .verdict b,html[lang=kk] .contacts b,html[lang=kk] .cert big,html[lang=kk] .steps li::before{font-family:"Golos Text",system-ui,sans-serif;font-weight:700;letter-spacing:-.01em}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 12px;text-wrap:balance;max-width:22ch}
+h2{font-size:clamp(24px,3.2vw,36px);line-height:1.08;margin:0 0 12px;text-wrap:balance}
+h3{font-size:19px;line-height:1.2;margin:0 0 10px}
+p{margin:0 0 12px}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.top :focus-visible{outline-color:var(--skyink)}
+.skip{position:absolute;left:-9999px;top:8px;z-index:20;background:var(--skyink);color:#fff;padding:10px 14px;border-radius:10px}
+.skip:focus{left:8px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+.top{background:var(--sky);color:var(--skyink)}
+.bar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-block:12px}
+.brand{font-size:22px;font-weight:700;display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand small{font:500 14px "Golos Text",system-ui,sans-serif;letter-spacing:0;opacity:.85}
+.langs{margin-left:auto;display:flex;background:rgba(3,32,42,.12);border-radius:999px;padding:3px}
+.langs button{border:0;background:none;padding:8px 13px;min-height:44px;min-width:44px;border-radius:999px;font-weight:600;cursor:pointer;color:var(--skyink)}
+.langs button[aria-pressed=true]{background:var(--skyink);color:#fff}
+.nav{display:flex;gap:4px;padding-bottom:10px;overflow-x:auto}
+.nav a{display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:12px;text-decoration:none;font-weight:600;white-space:nowrap;min-height:44px}
+.nav a[aria-current=page]{background:var(--bg);color:var(--ink)}
+.nav svg{width:20px;height:20px;flex:none}
+main section{display:none;padding-block:clamp(24px,4vw,48px)}
+main section.on{display:block}
+.lead{font-size:17px;color:var(--muted);max-width:62ch}
+.grid2{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:start}
+.hero{margin-bottom:clamp(16px,2.4vw,28px)}
+.grid2.eq{align-items:stretch}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:clamp(16px,2.4vw,24px)}
+label{font-weight:600;display:block;margin-bottom:6px}
+textarea{width:100%;min-height:200px;resize:vertical;padding:14px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);font-size:16px;line-height:1.5}
+input[type=text],input[type=date],select{width:100%;min-height:46px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer;font-weight:500}
+.chip:hover{border-color:var(--sky)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{border:0;border-radius:14px;padding:12px 20px;min-height:48px;font-weight:700;cursor:pointer;background:var(--skyink);color:#fff}
+:root[data-theme=dark] .btn{background:var(--sky);color:var(--skyink)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .btn{background:var(--sky);color:var(--skyink)}}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:active{transform:translateY(1px)}
+.note{font-size:14px;color:var(--muted);margin-top:10px}
+.gauge{position:relative;max-width:340px;margin:0 auto}
+.gauge svg{width:100%;height:auto;display:block}
+.gnum{position:absolute;left:0;right:0;bottom:4px;text-align:center}
+.score{font-size:clamp(48px,8vw,72px);font-weight:700;line-height:1}
+.gnum span{display:block;font-size:14px;color:var(--muted);margin-top:4px}
+.verdict{text-align:center;margin-top:14px}
+.verdict b{display:block;font-family:Unbounded,system-ui,sans-serif;font-size:20px;line-height:1.2;margin-bottom:6px}
+.lvl-low{--lv:var(--green)}.lvl-sus{--lv:var(--amber)}.lvl-high{--lv:var(--red)}.lvl-crit{--lv:var(--red)}
+.verdict b{color:var(--lv)}
+#arc{transition:stroke-dashoffset .7s ease,stroke .3s}
+@media (prefers-reduced-motion:reduce){#arc{transition:none}}
+.law{border-left:4px solid var(--red);padding:10px 14px;background:color-mix(in srgb,var(--red) 8%,transparent);border-radius:0 12px 12px 0;font-size:15px;margin-top:16px}
+.bubble{background:var(--bg);border:1px solid var(--line);border-radius:18px 18px 18px 4px;padding:16px 18px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px;line-height:1.7}
+.bubhead{font-size:14px;color:var(--muted);margin-bottom:8px}
+mark{color:inherit;border-radius:4px;padding:1px 0;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+mark.hi{background:color-mix(in srgb,var(--red) 22%,transparent);box-shadow:inset 0 -2px 0 var(--red)}
+mark.md{background:color-mix(in srgb,var(--gold) 45%,transparent)}
+mark.ok{background:none;box-shadow:inset 0 -2px 0 var(--green)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-top:10px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+.flags{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.flags li{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:start}
+.dot{width:12px;height:12px;border-radius:50%;margin-top:6px;background:var(--gold)}
+.dot.hi{background:var(--red)}.dot.ok{background:var(--green)}
+.flags b{font-weight:700}
+.pts{font-weight:700;white-space:nowrap;color:var(--muted);font-size:14px;padding-top:2px}
+.flags p{grid-column:2/4;margin:0;font-size:15px;color:var(--muted)}
+.quote{grid-column:2/4;font-size:14px}
+.quote q{background:var(--surface);border-radius:6px;padding:1px 6px;margin-right:6px;display:inline-block;margin-top:4px}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:12px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start}
+.steps li::before{counter-increment:s;content:counter(s);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--sky);color:var(--skyink);font:700 18px Unbounded,system-ui,sans-serif}
+.steps b{display:block;margin-bottom:2px}
+.steps span{color:var(--muted)}
+.copybox{background:var(--bg);border:1px dashed var(--line);border-radius:14px;padding:14px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
+.mt{margin-top:24px}
+.cols3{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px}
+.card h3{font-size:17px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.contacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:10px}
+.contacts div{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.contacts b{font-family:Unbounded,system-ui,sans-serif;font-size:20px;display:block}
+.quiz{max-width:720px}
+.qopt{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--bg);border-radius:14px;padding:12px 14px;min-height:48px;margin-top:8px;cursor:pointer}
+.qopt.right{border-color:var(--green);background:color-mix(in srgb,var(--green) 12%,transparent)}
+.qopt.wrong{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,transparent)}
+.qbar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:14px}
+.qbar i{display:block;height:100%;background:var(--sky);width:0}
+.cert{border:2px solid var(--skyink);border-radius:18px;padding:22px;background:linear-gradient(135deg,color-mix(in srgb,var(--sky) 18%,var(--bg)),var(--bg));margin-top:14px}
+:root[data-theme=dark] .cert{border-color:var(--sky)}
+.cert .brand{font-size:18px}
+.cert big{display:block;font:700 clamp(22px,4vw,30px)/1.15 Unbounded,system-ui,sans-serif;margin:10px 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:16px;margin:18px 0}
+.kpis div{border-top:3px solid var(--sky);padding-top:10px}
+.kpis b{display:block;font:700 clamp(28px,4vw,40px)/1.1 Unbounded,system-ui,sans-serif;white-space:nowrap}
+.kpis span{color:var(--muted);font-size:14px}
+.hbars{display:grid;gap:10px}
+.hb{display:grid;grid-template-columns:minmax(8em,13em) minmax(0,1fr) 3.5em;gap:10px;align-items:center;font-size:15px}
+.hb .tr{height:14px;background:var(--line);border-radius:99px;overflow:hidden}
+.hb .tr i{display:block;height:100%;background:var(--red);border-radius:99px}
+.hb b{text-align:right;white-space:nowrap}
+.cols{display:flex;align-items:flex-end;gap:8px;height:160px;padding-top:8px}
+.cols div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%;font-size:13px;color:var(--muted)}
+.cols i{display:block;width:100%;background:var(--sky);border-radius:6px 6px 0 0}
+.cols b{color:var(--ink);font-size:13px}
+.demo{display:inline-block;font-size:14px;background:color-mix(in srgb,var(--gold) 35%,transparent);border-radius:8px;padding:4px 10px;margin-bottom:8px}
+.ai{display:none}
+.ai.on{display:block}
+.ai ul{margin:6px 0 0;padding-left:20px}
+footer{border-top:1px solid var(--line);padding-block:24px;font-size:14px;color:var(--muted)}
+.tabbar{display:none}
+@media (max-width:899px){.grid2{grid-template-columns:minmax(0,1fr)}.res{order:-1}}
+@media (max-width:640px){
+ .nav{display:none}
+ .tabbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+ .tabbar a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;min-height:56px;font-size:12px;text-decoration:none;color:var(--muted);text-align:center;line-height:1.15}
+ .tabbar a[aria-current=page]{color:var(--ink);font-weight:700}
+ .tabbar svg{width:22px;height:22px}
+ body{padding-bottom:76px}
+ .brand small{display:none}
+ .hb{grid-template-columns:minmax(0,1fr) 3.5em}.hb .tr{grid-column:1/3;grid-row:2}
+ .flags li{grid-template-columns:auto minmax(0,1fr)}.pts{grid-column:2}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#check">К проверке</a>
+<header class="top">
+ <div class="wrap">
+  <div class="bar">
+   <a class="brand" href="#check"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 4 7v8c0 7.5 5.1 13.6 12 15 6.9-1.4 12-7.5 12-15V7L16 2Z" fill="#03202a"/><path d="m10.5 16.2 4 4 7.5-8" fill="none" stroke="#ffc20e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>SaqBol <small data-t="brandSub"></small></a>
+   <div class="langs" role="group" aria-label="Language"><button type="button" data-lang="kk">ҚАЗ</button><button type="button" data-lang="ru">РУС</button><button type="button" data-lang="en">ENG</button></div>
+  </div>
+  <nav class="nav" id="nav"></nav>
+ </div>
+</header>
+<main class="wrap">
+ <section id="check">
+  <div class="hero"><h1 data-t="h1"></h1><p class="lead" data-t="lead"></p></div>
+  <div class="grid2 eq">
+   <div class="panel">
+     <label for="msg" data-t="inputLabel"></label>
+     <textarea id="msg" maxlength="4000"></textarea>
+     <div class="chips" id="samples"></div>
+     <div class="row"><button class="btn" id="go" type="button" data-t="checkBtn"></button><button class="btn ghost" id="clr" type="button" data-t="clearBtn"></button></div>
+     <p class="note" data-t="privacy"></p>
+   </div>
+   <div class="panel res" id="res" aria-live="polite">
+    <div class="gauge">
+     <svg viewBox="0 0 240 132" role="img" aria-labelledby="gt"><title id="gt">Risk gauge</title>
+      <path d="M20 120a100 100 0 0 1 200 0" fill="none" stroke="var(--line)" stroke-width="18" stroke-linecap="round"/>
+      <path id="arc" d="M20 120a100 100 0 0 1 200 0" fill="none" stroke="var(--green)" stroke-width="18" stroke-linecap="round" pathLength="100" stroke-dasharray="100 100" stroke-dashoffset="100"/>
+      <g stroke="var(--surface)" stroke-width="3" id="ticks"></g>
+     </svg>
+     <div class="gnum"><div class="score" id="score">0</div><span data-t="riskWord"></span></div>
+    </div>
+    <div class="verdict" id="verdict"><b></b><span></span></div>
+    <div class="law" data-t="law"></div>
+    <p class="note" id="engineNote"></p>
+   </div>
+  </div>
+  <div class="grid2 mt">
+   <div>
+    <h3 data-t="markedH"></h3>
+    <div class="bubble"><div class="bubhead" data-t="bubHead"></div><div id="marked"></div></div>
+    <div class="legend"><span><i style="background:color-mix(in srgb,var(--red) 30%,transparent);box-shadow:inset 0 -2px 0 var(--red)"></i><span data-t="legHi"></span></span><span><i style="background:color-mix(in srgb,var(--gold) 55%,transparent)"></i><span data-t="legMd"></span></span><span><i style="box-shadow:inset 0 -3px 0 var(--green)"></i><span data-t="legOk"></span></span></div>
+    <div class="mt"><h3 data-t="todoH"></h3><ol class="steps" id="todo"></ol></div>
+    <div class="mt"><h3 data-t="replyH"></h3><div class="copybox" id="reply"></div><div class="row" style="margin-top:10px"><button class="btn ghost" type="button" data-copy="reply" data-t="copy"></button></div></div>
+   </div>
+   <div>
+    <h3 data-t="flagsH"></h3>
+    <ul class="flags" id="flags"></ul>
+    <div class="ai mt panel" id="aiBox">
+     <h3 data-t="aiH"></h3>
+     <p class="note" data-t="aiNote"></p>
+     <button class="btn" type="button" id="aiGo" data-t="aiBtn"></button>
+     <div id="aiOut" class="mt" style="margin-top:14px"></div>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section id="help">
+  <div class="grid2">
+   <div>
+    <h2 data-t="helpH"></h2>
+    <p class="lead" data-t="helpLead"></p>
+    <ol class="steps mt" id="helpSteps"></ol>
+    <h3 class="mt" data-t="contactsH"></h3>
+    <div class="contacts" id="contacts"></div>
+   </div>
+   <div class="panel">
+    <h3 data-t="draftH"></h3>
+    <div style="display:grid;gap:12px">
+     <div><label for="fName" data-t="fName"></label><input type="text" id="fName" autocomplete="name"></div>
+     <div class="row" style="align-items:stretch"><div style="flex:1 1 12em"><label for="fBank" data-t="fBank"></label><input type="text" id="fBank" value="Kaspi Bank"></div><div style="flex:1 1 12em"><label for="fDate" data-t="fDate"></label><input type="date" id="fDate"></div></div>
+     <div><label for="fWhat" data-t="fWhat"></label><select id="fWhat"></select></div>
+     <div><label for="fWho" data-t="fWho"></label><input type="text" id="fWho" value="@fast_job_kz"></div>
+     <div><label for="fSum" data-t="fSum"></label><input type="text" id="fSum" inputmode="numeric"></div>
+    </div>
+    <div class="copybox mt" id="draft"></div>
+    <div class="row" style="margin-top:10px"><button class="btn" type="button" data-copy="draft" data-t="copy"></button></div>
+    <p class="note" data-t="draftNote"></p>
+   </div>
+  </div>
+ </section>
+
+ <section id="learn">
+  <h2 data-t="learnH"></h2>
+  <p class="lead" data-t="learnLead"></p>
+  <div class="cols3 mt" id="lessons"></div>
+  <div class="quiz panel mt" id="quiz"></div>
+ </section>
+
+ <section id="campus">
+  <h2 data-t="campusH"></h2>
+  <p class="lead" data-t="campusLead"></p>
+  <span class="demo" data-t="demo"></span>
+  <div class="kpis" id="kpis"></div>
+  <div class="grid2">
+   <div class="panel"><h3 data-t="weeksH"></h3><div class="cols" id="weeks"></div></div>
+   <div class="panel"><h3 data-t="schemesH"></h3><div class="hbars" id="schemes"></div></div>
+  </div>
+  <div class="grid2 mt">
+   <div><h3 data-t="pilotH"></h3><ol class="steps" id="pilot"></ol></div>
+   <div class="panel"><h3 data-t="whyH"></h3><p data-t="whyP"></p><p class="note" data-t="whySrc"></p></div>
+  </div>
+ </section>
+</main>
+<footer><div class="wrap"><p data-t="foot"></p><p data-t="src"></p></div></footer>
+<nav class="tabbar" id="tabbar"></nav>
+<script>
+{
+const ICON={
+check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5l-8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>',
+help:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="m5.6 5.6 3.6 3.6m5.6 5.6 3.6 3.6m0-12.8-3.6 3.6m-5.6 5.6-3.6 3.6"/></svg>',
+learn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5C5.5 4 9 4 12 6c3-2 6.5-2 9-.5V19c-2.5-1.5-6-1.5-9 .5-3-2-6.5-2-9-.5Z"/><path d="M12 6v13.5"/></svg>',
+campus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10m6 10V4m6 16v-7m5 7H3"/></svg>'};
+const PAGES=['check','help','learn','campus'];
+
+const T={
+ru:{brandSub:'антидроппер для студентов',nav:{check:'Проверка',help:'Я отдал карту',learn:'Курс 5 минут',campus:'Для вуза'},
+h1:'Проверь подработку, прежде чем отдать карту',lead:'Вставьте текст вакансии или сообщения из Telegram, Instagram, WhatsApp. SaqBol найдёт признаки вербовки в дропперы и объяснит, чем это грозит.',inputLabel:'Текст предложения',placeholder:'Например: «Подработка для студентов, нужна только карта…»',samplesL:'Примеры:',samples:['Подработка «за %»','P2P-арбитраж','ИП на твоё имя','Обычная вакансия'],checkBtn:'Проверить',clearBtn:'Очистить',privacy:'Текст проверяется прямо на вашем устройстве и никуда не отправляется.',riskWord:'риск из 100',
+levels:{low:['Явных признаков нет','Признаков схемы не найдено. Всё равно никому не передавайте карту, коды и ЭЦП.'],sus:['Подозрительно','Есть настораживающие признаки. Не соглашайтесь, пока не проверите работодателя.'],high:['Высокий риск','Это типичные признаки дропперской схемы. Не отвечайте и не передавайте данные.'],crit:['Похоже на вербовку дроппера','Почти наверняка вас вербуют в дропперы. Согласие — это уголовная статья 232-1 УК РК.']},
+law:'Ст. 232-1 УК РК (с 16.09.2025): передача доступа к счёту, карте, средствам идентификации и переводы за вознаграждение — от штрафа до 7 лет лишения свободы с конфискацией имущества.',
+engine:n=>`Объяснимый алгоритм: ${n} ${n%10===1&&n%100!==11?'признак':n%10>=2&&n%10<=4&&(n%100<12||n%100>14)?'признака':'признаков'} в 10 группах, шаблоны на казахском, русском и английском.`,
+markedH:'Подсветка в тексте',bubHead:'Проверяемое сообщение',legHi:'признак схемы',legMd:'настораживает',legOk:'признак нормальной вакансии',flagsH:'Что нашёл SaqBol',noFlags:'Красных флагов не найдено.',pts:'балл.',todoH:'Что делать сейчас',
+todo:{ok:['Работайте только по трудовому договору, зарплату получайте от компании, а не «переводами от людей».','Никому не сообщайте SMS-коды, пароли и не передавайте ЭЦП — ни банк, ни работодатель их не просят.'],bad:['Не отвечайте, не переходите по ссылкам и не отправляйте фото карты, документов, коды.','Сделайте скриншоты и пожалуйтесь на аккаунт в Telegram или Instagram.','Сообщите в полицию по номеру 102 и предупредите куратора группы.','Перешлите SaqBol друзьям: такие сообщения рассылают по чатам потока.']},
+replyH:'Как отказать',reply:'Нет, спасибо. Передача карты и переводы за процент — это уголовная статья 232-1 УК РК. Не пишите мне больше.',copy:'Копировать',copied:'Скопировано',
+aiH:'Второе мнение от AI',aiNote:'Текст будет отправлен модели Claude. Не вставляйте номера карт и личные данные.',aiBtn:'AI-разбор',aiWait:'Анализирую…',aiErr:'AI сейчас недоступен — используйте результат алгоритма выше.',aiRisk:'Оценка AI',aiAdvice:'Советы',aiReply:'Вариант ответа',
+cats:{access:['Просят доступ к карте или счёту','Карта, счёт, логин, SMS-код, ЭЦП — это ваши «ключи». Передача доступа третьим лицам прямо названа в ст. 232-1 УК РК.'],transit:['Деньги «через вас» за процент','Принять перевод и отправить дальше за процент — классическая работа дроппера: через вас отмывают украденные деньги.'],crypto:['Крипта и P2P','Через P2P-обмен и USDT мошенники выводят украденное. «Арбитраж» часто маскирует отмывание.'],cash:['Снять наличные и передать','Просьба обналичить деньги или отдать их «курьеру» — тоже часть схемы.'],register:['Оформить ИП, счёт или SIM на себя','Вас просят зарегистрировать ИП, счёт или номер на своё имя для чужих операций — отвечать будете вы.'],banklie:['Учат скрывать от банка','«Скажи банку, что это подарок», «удали переписку» — так говорят только те, кто знает, что это незаконно.'],easy:['Слишком лёгкие деньги','Большой доход без опыта и усилий — главная приманка вербовщиков.'],pressure:['Срочность и секретность','Давление «только сегодня», «никому не говори» не даёт подумать и посоветоваться.'],anon:['Анонимный «работодатель»','Нет компании, адреса и договора — только ник в мессенджере или «куратор».'],youth:['Целятся в студентов','Объявления «для студентов 18+» — способ найти тех, кому срочно нужны деньги.'],safe:['Признаки нормальной вакансии','Договор, официальное оформление, собеседование по адресу — так выглядит честная работа. Это снижает риск, но не отменяет красные флаги.']},
+helpH:'Уже отдали карту или доступ? Действуйте сегодня',helpLead:'Чем раньше вы остановите схему, тем меньше последствий. По разъяснению Генпрокуратуры, по примечанию к ст. 232-1 тот, кто добровольно сообщил о вовлечении и помог раскрыть преступление, может быть освобождён от уголовной ответственности.',
+help:[['Заблокируйте доступ','Заблокируйте карту в приложении банка, смените пароли, выйдите со всех чужих устройств. Если отдавали SIM — перевыпустите её.'],['Позвоните в банк','Номер — на обороте карты и в приложении. Скажите, что доступ к счёту получили третьи лица, и попросите остановить операции.'],['Ничего не переводите дальше','Не трогайте поступившие деньги и не отправляйте их «куратору». Не удаляйте переписку — это доказательства.'],['Сообщите в полицию сами','Позвоните 102 или придите в отдел полиции. Добровольное сообщение — ваш шанс избежать уголовной ответственности.'],['Получите помощь юриста','Обратитесь к юристу или в юридическую клинику вуза. Расскажите куратору или родителям — вы не одни.']],
+contactsH:'Куда обращаться',contacts:[['102','Полиция'],['Ваш банк','номер на обороте карты'],['1477','Контакт-центр Нацбанка, консультации'],['antifraud.kz','Антифрод-центр Нацбанка','https://antifraud.kz']],
+draftH:'Черновик обращения в банк и полицию',fName:'ФИО',fBank:'Банк',fDate:'Когда передали доступ',fWhat:'Что передали',fWho:'Кто просил (ник, телефон)',fSum:'Сколько денег прошло, если знаете (₸)',
+what:['банковскую карту','доступ к мобильному приложению банка','SMS-код из банка','ЭЦП','счёт, открытый по их просьбе'],
+draft:(o)=>`Я, ${o.name||'_______'}, сообщаю, что ${o.date||'_______'} по просьбе неизвестного лица (${o.who||'_______'}) передал(а) третьим лицам: ${o.what}. Мой счёт открыт в банке ${o.bank||'_______'}. Через мой счёт могли пройти деньги третьих лиц${o.sum?` (около ${o.sum} ₸)`:''}.\n\nЯ не хочу участвовать в незаконных операциях. Прошу заблокировать операции по счёту и принять моё сообщение. Готов(а) предоставить переписку и помочь установить организаторов.\n\nДата: ${o.today}\nПодпись: ________`,
+draftNote:'Это черновик для удобства, а не юридический документ. Проверьте текст с юристом.',
+learnH:'Пять минут, которые уберегут от статьи',learnLead:'Пять коротких карточек и тест из 7 вопросов. В конце — сертификат, который можно показать куратору.',
+lessons:[['Кто такой дроппер','Человек, через чей счёт или карту мошенники проводят украденные деньги. Деньги жертвы приходят вам, вы отправляете их дальше — и в цепочке остаётесь именно вы.'],['Как вербуют','Вакансии в Telegram и соцсетях: «без опыта», «1–2 часа в день», «нужна только карта». Ещё — «аренда» карты, ИП или ЭЦП, P2P-«арбитраж» и просьба «друга» принять перевод.'],['Что грозит','Ст. 232-1 УК РК: от штрафа до 7 лет. Суд может обязать вернуть деньги жертве: двух 19-летних студентов в Костанайской области обязали выплатить более 9 млн тенге каждого. Банки блокируют счета дропперов.'],['Как отказать','Короткое «нет» без объяснений. Не отправляйте фото карты, документов и коды. Заблокируйте аккаунт, сделайте скриншот, предупредите группу.'],['Если уже втянули','Заблокируйте доступ, позвоните в банк и сами сообщите в полицию (102). Добровольное сообщение может освободить от ответственности.']],
+qTitle:n=>`Тест: ${n} вопросов`,qIntro:'Проверьте себя после карточек. Подсказки — сразу после ответа.',qStart:'Начать тест',qNext:'Далее',qOf:(i,n)=>`Вопрос ${i} из ${n}`,qRes:(s,n)=>`Ваш результат: ${s} из ${n}`,qName:'Ваше имя для сертификата',qCert:'Получить сертификат',qAgain:'Пройти снова',qRight:'Верно.',qWrong:'Неверно.',certT:'Сертификат SaqBol',certL:'прошёл(ла) курс «Как не стать дроппером»',certScore:(s,n,d)=>`Результат теста: ${s}/${n} · ${d}`,
+quiz:[['Знакомый просит «на час» принять перевод на твою карту и сразу отправить дальше. Это…',['Обычная дружеская помощь','Возможное участие в дропперской схеме','Законно, если сумма меньше 100 000 ₸'],1,'Транзит чужих денег через вашу карту — признак дропперства, даже если просит знакомый.'],['Вакансия: «1–2 часа в день, без опыта, нужна только карта Kaspi, 3% с каждого перевода». Сколько здесь красных флагов?',['Ни одного','Один','Почти всё объявление — красные флаги'],2,'Лёгкие деньги, «только карта» и процент с переводов — три классических признака сразу.'],['Что из этого можно сообщить незнакомцу?',['SMS-код из банка','Пароль от ЭЦП','Ничего из этого'],2,'Коды, пароли и ЭЦП — ключи к вашим деньгам и личности. Их не просит ни банк, ни работодатель.'],['С какой даты в Казахстане действует ст. 232-1 УК о дропперстве?',['С 16 сентября 2025 года','С 1 января 2024 года','Такой статьи нет'],0,'Статья действует с 16 сентября 2025 года: от штрафа до 7 лет лишения свободы.'],['«Если банк спросит — скажи, что это подарок от друга». Что это значит?',['Работодатель заботится о тебе','Тебя учат обманывать банк, потому что схема незаконна','Так положено по закону'],1,'Честному работодателю не нужно, чтобы вы что-то скрывали от банка.'],['Ты понял, что через твою карту прошли чужие деньги. Что делать первым?',['Удалить переписку и молчать','Заблокировать доступ, позвонить в банк и сообщить в полицию','Перевести деньги обратно куратору'],1,'Быстрые действия и добровольное сообщение снижают последствия. Переписка — ваше доказательство.'],['Чем ещё, кроме уголовной статьи, рискует дроппер?',['Ничем','Суд может обязать вернуть украденные деньги, а банк — заблокировать счета','Только репутацией в чате'],1,'Суды взыскивают с дропперов деньги жертв, а банки вносят их в «чёрные списки».']],
+campusH:'Панель для вуза: видно, где студентов вербуют',campusLead:'Вуз получает обезличенную статистику: сколько предложений проверили студенты, какие схемы встречаются чаще, кто прошёл курс. Без текстов сообщений и личных данных.',demo:'Демо-данные: так панель будет выглядеть во время пилота',
+kpis:[['412','проверок предложений'],['31%','с высоким риском'],['268','студентов прошли курс'],['6,1 / 7','средний балл теста']],weeksH:'Проверки по неделям',weekL:'Н',schemesH:'Какие схемы находят чаще',
+schemes:[['Деньги через вас за %',38],['Доступ к карте или счёту',27],['Крипта и P2P',15],['ИП, счёт, SIM на себя',9],['Снять наличные',6],['Другое',5]],
+pilotH:'Как запустить в вузе за 2 недели',pilot:[['Ссылка и QR-код','В чатах потоков, на экранах кампуса и в Moodle.'],['Курс в адаптации первокурсников','5 минут в первые 15 дней учёбы, сертификат — куратору.'],['Панель для куратора','Раз в неделю: всплески проверок и новые схемы.'],['Отчёт через месяц','Сколько проверок, флагов и насколько выросли знания.']],
+whyH:'Почему вузам это нужно сейчас',whyP:'В депутатском запросе (октябрь 2026) предложено разъяснять первокурсникам риски «продажи» счетов в первые 15 дней учёбы и наладить обмен информацией между банками, полицией и вузами. По тем же данным, из 214 фигурантов оконченных дел о дропперстве 159 — в возрасте 18–29 лет.',whySrc:'Источник: депутатский запрос Д. Ділдәбека, Newtimes.kz, 07.10.2026.',
+foot:'SaqBol — «Сақ бол» — прототип для конкурса ORTAQ 2026. Автор: Абай Кенжетай, KIMEP University. Не является юридической консультацией.',src:'Источники: МВД РК, АФМ РК, Генпрокуратура РК, Верховный суд РК, Национальный банк РК (2025–2026).'},
+
+kk:{brandSub:'студенттерге арналған антидроппер',nav:{check:'Тексеру',help:'Картамды бердім',learn:'5 минуттық курс',campus:'ЖОО үшін'},
+h1:'Картаңды бермес бұрын — жұмыс ұсынысын тексер',lead:'Telegram, Instagram, WhatsApp-тағы вакансия не хабарлама мәтінін қойыңыз. SaqBol дропперлікке тарту белгілерін тауып, оның қаупін түсіндіреді.',inputLabel:'Ұсыныс мәтіні',placeholder:'Мысалы: «Студенттерге жұмыс, тек карта керек…»',samplesL:'Мысалдар:',samples:['«Пайызға» жұмыс','P2P-арбитраж','Сенің атыңа ЖК','Қалыпты вакансия'],checkBtn:'Тексеру',clearBtn:'Тазалау',privacy:'Мәтін құрылғыңызда тексеріледі, ешқайда жіберілмейді.',riskWord:'қауіп, 100-ден',
+levels:{low:['Айқын белгі жоқ','Схема белгілері табылмады. Бәрібір картаны, кодтарды және ЭЦҚ-ны ешкімге бермеңіз.'],sus:['Күдікті','Күдікті белгілер бар. Жұмыс берушіні тексермейінше келіспеңіз.'],high:['Қауіп жоғары','Бұл дропперлік схеманың тән белгілері. Жауап бермеңіз, деректеріңізді бермеңіз.'],crit:['Дропперлікке тартуға ұқсайды','Сізді дропперлікке тартып жатқаны анық дерлік. Келісу — ҚР ҚК 232-1-бабы бойынша қылмыс.']},
+law:'ҚР ҚК 232-1-бабы (16.09.2025 бастап): шотқа, картаға, сәйкестендіру құралына қолжетімділікті беру және сыйақы үшін аударымдар — айыппұлдан бастап мүлкі тәркіленіп 7 жылға дейін бас бостандығынан айыру.',
+engine:n=>`Түсінікті алгоритм: 10 топтағы ${n} белгі, қазақ, орыс және ағылшын тіліндегі үлгілер.`,
+markedH:'Мәтіндегі белгілер',bubHead:'Тексерілетін хабарлама',legHi:'схема белгісі',legMd:'күдік тудырады',legOk:'қалыпты вакансия белгісі',flagsH:'SaqBol не тапты',noFlags:'Қызыл жалаушалар табылмады.',pts:'ұпай',todoH:'Қазір не істеу керек',
+todo:{ok:['Тек еңбек шарты бойынша жұмыс істеңіз, жалақыны «адамдардың аударымымен» емес, компаниядан алыңыз.','SMS-кодты, құпия сөзді, ЭЦҚ-ны ешкімге бермеңіз — оны банк те, жұмыс беруші де сұрамайды.'],bad:['Жауап бермеңіз, сілтемелерге өтпеңіз, картаның, құжаттың суретін, кодтарды жібермеңіз.','Скриншот жасап, Telegram не Instagram-дағы аккаунтқа шағым түсіріңіз.','102 нөміріне полицияға хабарлап, топ кураторын ескертіңіз.','SaqBol-ды достарыңызға жіберіңіз: мұндай хабарламалар курс чаттарына таратылады.']},
+replyH:'Қалай бас тарту керек',reply:'Жоқ, рахмет. Картаны беру және пайызға ақша аудару — ҚР ҚК 232-1-бабы бойынша қылмыс. Маған қайта жазбаңыз.',copy:'Көшіру',copied:'Көшірілді',
+aiH:'AI-дың екінші пікірі',aiNote:'Мәтін Claude моделіне жіберіледі. Карта нөмірін, жеке деректерді қоймаңыз.',aiBtn:'AI-талдау',aiWait:'Талдап жатырмын…',aiErr:'AI қазір қолжетімсіз — жоғарыдағы алгоритм нәтижесін пайдаланыңыз.',aiRisk:'AI бағасы',aiAdvice:'Кеңестер',aiReply:'Жауап нұсқасы',
+cats:{access:['Карта не шотқа қолжетімділік сұрайды','Карта, шот, логин, SMS-код, ЭЦҚ — сіздің «кілттеріңіз». Оларды бөгде адамға беру ҚК 232-1-бабында тікелей аталған.'],transit:['Ақша сіз арқылы өтеді, пайыз үшін','Аударымды қабылдап, әрі қарай пайызға жіберу — дроппердің классикалық «жұмысы»: сіз арқылы ұрланған ақша жылыстатылады.'],crypto:['Крипто және P2P','Алаяқтар ұрланған ақшаны P2P-айырбас пен USDT арқылы шығарады. «Арбитраж» көбіне жылыстатуды бүркемелейді.'],cash:['Қолма-қол ақша шешіп беру','Ақшаны шешіп, «курьерге» беру туралы өтініш — бұл да схеманың бөлігі.'],register:['Өз атыңызға ЖК, шот не SIM ресімдеу','Сізден бөгде операциялар үшін өз атыңызға ЖК, шот немесе нөмір ресімдеуді сұрайды — жауапты сіз боласыз.'],banklie:['Банктен жасыруды үйретеді','«Банкке сыйлық деп айт», «хатты өшір» — мұны заңсыз екенін білетіндер ғана айтады.'],easy:['Тым оңай ақша','Тәжірибесіз, еңбексіз үлкен табыс — тартушылардың басты жемі.'],pressure:['Асықтыру және құпиялық','«Тек бүгін», «ешкімге айтпа» деген қысым ойлануға, ақылдасуға мүмкіндік бермейді.'],anon:['Белгісіз «жұмыс беруші»','Компания, мекенжай, келісімшарт жоқ — тек мессенджердегі лақап ат не «куратор».'],youth:['Студенттерді нысанаға алады','«18+ студенттерге» деген хабарландыру — ақша қажет адамдарды табу тәсілі.'],safe:['Қалыпты вакансия белгілері','Шарт, ресми рәсімдеу, мекенжайдағы сұхбат — адал жұмыс осылай көрінеді. Бұл қауіпті азайтады, бірақ қызыл жалаушаларды жоймайды.']},
+helpH:'Картаны не қолжетімділікті беріп қойдыңыз ба? Бүгін әрекет етіңіз',helpLead:'Схеманы неғұрлым ерте тоқтатсаңыз, салдары соғұрлым аз. Бас прокуратураның түсіндіруінше, 232-1-баптың ескертпесіне сәйкес тартылғаны туралы өз еркімен хабарлап, қылмысты ашуға көмектескен адам қылмыстық жауаптылықтан босатылуы мүмкін.',
+help:[['Қолжетімділікті бұғаттаңыз','Банк қосымшасында картаны бұғаттаңыз, құпия сөздерді ауыстырыңыз, бөгде құрылғылардан шығыңыз. SIM-картаны берсеңіз — қайта шығарыңыз.'],['Банкке қоңырау шалыңыз','Нөмір картаның артында және қосымшада. Шотқа бөгде адамдар қол жеткізгенін айтып, операцияларды тоқтатуды сұраңыз.'],['Әрі қарай ештеңе аудармаңыз','Түскен ақшаға тимеңіз, «кураторға» жібермеңіз. Хат-хабарды өшірмеңіз — бұл дәлел.'],['Полицияға өзіңіз хабарлаңыз','102-ге қоңырау шалыңыз немесе полиция бөліміне барыңыз. Өз еркіңізбен хабарлау — қылмыстық жауаптылықтан құтылу мүмкіндігі.'],['Заңгерге жүгініңіз','Заңгерге немесе университеттің заң клиникасына хабарласыңыз. Кураторға не ата-анаңызға айтыңыз — сіз жалғыз емессіз.']],
+contactsH:'Қайда жүгіну керек',contacts:[['102','Полиция'],['Өз банкіңіз','нөмір картаның артында'],['1477','Ұлттық банктің байланыс орталығы, кеңес'],['antifraud.kz','Ұлттық банктің Антифрод-орталығы','https://antifraud.kz']],
+draftH:'Банк пен полицияға өтініш жобасы',fName:'Аты-жөні',fBank:'Банк',fDate:'Қашан бердіңіз',fWhat:'Не бердіңіз',fWho:'Кім сұрады (лақап ат, телефон)',fSum:'Қанша ақша өтті, білсеңіз (₸)',
+what:['банк картасы','банктің мобильді қосымшасына кіру мүмкіндігі','банктен келген SMS-код','ЭЦҚ','олардың өтінішімен ашылған шот'],
+draft:(o)=>`Мен, ${o.name||'_______'}, ${o.date||'_______'} белгісіз тұлғаның (${o.who||'_______'}) өтініші бойынша бөгде адамдарға мынаны бергенімді хабарлаймын: ${o.what}. Менің шотым ${o.bank||'_______'} банкінде ашылған. Шотым арқылы бөгде адамдардың ақшасы өтуі мүмкін${o.sum?` (шамамен ${o.sum} ₸)`:''}.\n\nЗаңсыз операцияларға қатысқым келмейді. Шот бойынша операцияларды бұғаттауды және хабарламамды қабылдауды сұраймын. Хат-хабарды ұсынуға және ұйымдастырушыларды анықтауға көмектесуге дайынмын.\n\nКүні: ${o.today}\nҚолы: ________`,
+draftNote:'Бұл заңдық құжат емес, ыңғайлы жоба ғана. Мәтінді заңгермен тексеріңіз.',
+learnH:'Баптан сақтайтын бес минут',learnLead:'Бес қысқа карточка және 7 сұрақтан тұратын тест. Соңында кураторға көрсетуге болатын сертификат.',
+lessons:[['Дроппер деген кім','Алаяқтар ұрланған ақшаны шоты не картасы арқылы өткізетін адам. Жәбірленушінің ақшасы сізге түседі, сіз оны әрі қарай жібересіз — тізбекте дәл сіз қаласыз.'],['Қалай тартады','Telegram мен әлеуметтік желідегі вакансиялар: «тәжірибесіз», «күніне 1–2 сағат», «тек карта керек». Сондай-ақ картаны, ЖК-ны не ЭЦҚ-ны «жалға алу», P2P-«арбитраж» және «досыңның» аударымды қабылдап беру өтініші.'],['Не қауіп төнеді','ҚК 232-1-бабы: айыппұлдан 7 жылға дейін. Сот ақшаны жәбірленушіге қайтаруды міндеттеуі мүмкін: Қостанай облысында 19 жастағы екі студентке әрқайсысы 9 млн теңгеден астам төлеу міндеттелді. Банктер дропперлердің шотын бұғаттайды.'],['Қалай бас тарту керек','Түсіндірмесіз қысқа «жоқ». Картаның, құжаттың суретін, кодтарды жібермеңіз. Аккаунтты бұғаттап, скриншот жасап, топты ескертіңіз.'],['Егер тартылып қалсаңыз','Қолжетімділікті бұғаттаңыз, банкке хабарласып, полицияға өзіңіз хабарлаңыз (102). Өз еркіңізбен хабарлау жауаптылықтан босатуы мүмкін.']],
+qTitle:n=>`Тест: ${n} сұрақ`,qIntro:'Карточкалардан кейін өзіңізді тексеріңіз. Түсіндірме жауаптан кейін бірден шығады.',qStart:'Тестті бастау',qNext:'Келесі',qOf:(i,n)=>`Сұрақ ${i} / ${n}`,qRes:(s,n)=>`Нәтижеңіз: ${n}-ден ${s}`,qName:'Сертификатқа атыңыз',qCert:'Сертификат алу',qAgain:'Қайта өту',qRight:'Дұрыс.',qWrong:'Қате.',certT:'SaqBol сертификаты',certL:'«Дроппер болмаудың жолы» курсын өтті',certScore:(s,n,d)=>`Тест нәтижесі: ${s}/${n} · ${d}`,
+quiz:[['Таныс адам картаңа аударым қабылдап, бірден әрі жіберуді «бір сағатқа» сұрайды. Бұл…',['Қарапайым достық көмек','Дропперлік схемаға қатысу болуы мүмкін','Сома 100 000 ₸-ден аз болса, заңды'],1,'Бөгде ақшаны картаң арқылы өткізу — дропперлік белгісі, тіпті таныс сұраса да.'],['Вакансия: «Күніне 1–2 сағат, тәжірибесіз, тек Kaspi картасы керек, әр аударымнан 3%». Мұнда қанша қызыл жалауша бар?',['Біреуі де жоқ','Біреу','Хабарландырудың бәрі дерлік — қызыл жалауша'],2,'Оңай ақша, «тек карта» және аударымнан пайыз — бірден үш классикалық белгі.'],['Бейтаныс адамға мыналардың қайсысын айтуға болады?',['Банктен келген SMS-код','ЭЦҚ құпия сөзі','Ешқайсысын'],2,'Кодтар, құпия сөздер және ЭЦҚ — ақшаңыз бен жеке басыңыздың кілті. Оларды банк те, жұмыс беруші де сұрамайды.'],['Қазақстанда дропперлік туралы ҚК 232-1-бабы қай күннен бастап қолданылады?',['2025 жылғы 16 қыркүйектен','2024 жылғы 1 қаңтардан','Ондай бап жоқ'],0,'Бап 2025 жылғы 16 қыркүйектен бастап қолданылады: айыппұлдан 7 жылға дейін бас бостандығынан айыру.'],['«Банк сұраса — досымнан сыйлық деп айт». Бұл нені білдіреді?',['Жұмыс беруші сені ойлайды','Схема заңсыз болғандықтан, сені банкті алдауға үйретеді','Заң бойынша солай болуы керек'],1,'Адал жұмыс берушіге сіздің банктен бірдеңе жасыруыңыз керек емес.'],['Картаң арқылы бөгде ақша өткенін түсіндің. Алдымен не істеу керек?',['Хатты өшіріп, үндемеу','Қолжетімділікті бұғаттап, банкке қоңырау шалып, полицияға хабарлау','Ақшаны кураторға қайтару'],1,'Жылдам әрекет пен өз еркімен хабарлау салдарды азайтады. Хат-хабар — сіздің дәлеліңіз.'],['Дроппер қылмыстық баптан бөлек тағы немен тәуекел етеді?',['Ештеңемен','Сот ұрланған ақшаны қайтаруды, ал банк шотты бұғаттауды міндеттеуі мүмкін','Тек чаттағы беделімен'],1,'Соттар жәбірленушінің ақшасын дропперлерден өндіреді, ал банктер оларды «қара тізімге» енгізеді.']],
+campusH:'ЖОО панелі: студенттерді қай жерде тартатыны көрінеді',campusLead:'ЖОО иесіз статистика алады: студенттер қанша ұсынысты тексерді, қай схемалар жиі кездеседі, курсты кім өтті. Хабарлама мәтінінсіз және жеке деректерсіз.',demo:'Демо-деректер: пилот кезінде панель осылай көрінеді',
+kpis:[['412','ұсыныс тексерілді'],['31%','қауіп жоғары'],['268','студент курсты өтті'],['6,1 / 7','тесттің орташа балы']],weeksH:'Апта бойынша тексерулер',weekL:'А',schemesH:'Қай схемалар жиі табылады',
+schemes:[['Ақша сіз арқылы, пайызға',38],['Карта не шотқа қолжетімділік',27],['Крипто және P2P',15],['Өз атыңа ЖК, шот, SIM',9],['Қолма-қол шешу',6],['Басқа',5]],
+pilotH:'ЖОО-да 2 аптада қалай іске қосуға болады',pilot:[['Сілтеме және QR-код','Курс чаттарында, кампус экрандарында және Moodle-да.'],['Бірінші курсқа бейімдеуде курс','Оқудың алғашқы 15 күнінде 5 минут, сертификат — кураторға.'],['Куратор панелі','Аптасына бір рет: тексерулердің өсуі және жаңа схемалар.'],['Бір айдан кейін есеп','Қанша тексеру, жалауша болды және білім қаншалық өсті.']],
+whyH:'Неге бұл ЖОО-ға қазір керек',whyP:'Депутаттық сауалда (2026 жылғы қазан) бірінші курс студенттеріне оқудың алғашқы 15 күнінде шоттарды «сатудың» қаупін түсіндіру және банктер, полиция мен ЖОО арасында ақпарат алмасуды жолға қою ұсынылды. Сол деректер бойынша дропперлік бойынша аяқталған істердегі 214 адамның 159-ы 18–29 жаста.',whySrc:'Дереккөз: Д. Ділдәбектің депутаттық сауалы, Newtimes.kz, 07.10.2026.',
+foot:'SaqBol — «Сақ бол» — ORTAQ 2026 байқауына арналған прототип. Авторы: Абай Кенжетай, KIMEP University. Заңгерлік кеңес емес.',src:'Дереккөздер: ҚР ІІМ, ҚР ҚМА, ҚР Бас прокуратурасы, ҚР Жоғарғы Соты, ҚР Ұлттық банкі (2025–2026).'},
+
+en:{brandSub:'anti-money-mule for students',nav:{check:'Check',help:'I gave my card',learn:'5-min course',campus:'Universities'},
+h1:'Check the side job before you hand over your card',lead:'Paste a job ad or a message from Telegram, Instagram or WhatsApp. SaqBol finds signs of money-mule recruitment and explains the risk.',inputLabel:'Offer text',placeholder:'E.g. “Side job for students, you only need a card…”',samplesL:'Examples:',samples:['“% per transfer” job','P2P arbitrage','Company in your name','Normal job ad'],checkBtn:'Check',clearBtn:'Clear',privacy:'The text is checked on your device and is not sent anywhere.',riskWord:'risk out of 100',
+levels:{low:['No clear red flags','No scheme signs found. Still, never share your card, codes or digital signature.'],sus:['Suspicious','Some warning signs. Don’t agree until you verify the employer.'],high:['High risk','Typical signs of a mule scheme. Don’t reply or share any data.'],crit:['Looks like mule recruitment','You are almost certainly being recruited as a money mule. Agreeing is a crime under Art. 232-1 of the Criminal Code.']},
+law:'Art. 232-1 of the Criminal Code of Kazakhstan (since 16 Sep 2025): giving access to an account, card or ID tool, or making transfers for a reward — from a fine up to 7 years in prison with confiscation of property.',
+engine:n=>`Explainable algorithm: ${n} signs in 10 groups, patterns in Kazakh, Russian and English.`,
+markedH:'Highlights in the text',bubHead:'Message being checked',legHi:'scheme sign',legMd:'warning sign',legOk:'normal-job sign',flagsH:'What SaqBol found',noFlags:'No red flags found.',pts:'pts',todoH:'What to do now',
+todo:{ok:['Work only under an employment contract and get paid by the company, not by “transfers from people”.','Never share SMS codes, passwords or your digital signature — neither banks nor employers ask for them.'],bad:['Don’t reply, don’t open links, don’t send photos of your card, documents or codes.','Take screenshots and report the account on Telegram or Instagram.','Report it to the police on 102 and warn your group advisor.','Share SaqBol with friends: these messages are spread through class chats.']},
+replyH:'How to say no',reply:'No, thanks. Handing over a card and forwarding money for a fee is a crime under Article 232-1 of the Criminal Code. Do not contact me again.',copy:'Copy',copied:'Copied',
+aiH:'A second opinion from AI',aiNote:'The text is sent to the Claude model. Don’t include card numbers or personal data.',aiBtn:'AI review',aiWait:'Analysing…',aiErr:'AI is unavailable right now — use the algorithm result above.',aiRisk:'AI estimate',aiAdvice:'Advice',aiReply:'Suggested reply',
+cats:{access:['Asks for access to your card or account','Your card, account, login, SMS code and digital signature are your keys. Handing them over is named directly in Art. 232-1.'],transit:['Money “through you” for a fee','Receiving money and passing it on for a percentage is classic mule work: stolen money is laundered through you.'],crypto:['Crypto and P2P','Fraudsters cash out stolen money via P2P exchange and USDT. “Arbitrage” often disguises laundering.'],cash:['Withdraw cash and hand it over','Being asked to withdraw cash or give it to a “courier” is also part of the scheme.'],register:['Register a company, account or SIM in your name','You are asked to register a business, account or number in your name for someone else’s operations — you will be liable.'],banklie:['Teaches you to hide it from the bank','“Tell the bank it’s a gift”, “delete the chat” — only people who know it’s illegal say this.'],easy:['Money that’s too easy','Big income with no experience or effort is the recruiters’ main bait.'],pressure:['Urgency and secrecy','“Today only”, “tell no one” pressure stops you from thinking and asking for advice.'],anon:['Anonymous “employer”','No company, address or contract — just a messenger handle or a “curator”.'],youth:['Targets students','“For students 18+” ads are a way to find people who need money fast.'],safe:['Normal-job signs','A contract, official hiring and an interview at a real address are what honest work looks like. This lowers the risk but does not cancel red flags.']},
+helpH:'Already gave your card or access? Act today',helpLead:'The sooner you stop the scheme, the smaller the consequences. According to the Prosecutor General’s Office, under the note to Art. 232-1 a person who voluntarily reports their involvement and helps solve the crime may be exempted from criminal liability.',
+help:[['Block access','Block the card in your banking app, change passwords, sign out of other devices. If you gave away your SIM, replace it.'],['Call your bank','The number is on the back of your card and in the app. Say third parties got access to your account and ask them to stop operations.'],['Don’t forward anything','Don’t touch incoming money or send it to the “curator”. Don’t delete the chat — it’s evidence.'],['Report to the police yourself','Call 102 or visit a police station. Reporting voluntarily is your chance to avoid criminal liability.'],['Get legal help','Contact a lawyer or your university’s legal clinic. Tell your advisor or parents — you’re not alone.']],
+contactsH:'Where to turn',contacts:[['102','Police'],['Your bank','number on the back of your card'],['1477','National Bank contact centre, advice'],['antifraud.kz','National Bank anti-fraud centre','https://antifraud.kz']],
+draftH:'Draft message to the bank and police',fName:'Full name',fBank:'Bank',fDate:'When you gave access',fWhat:'What you gave',fWho:'Who asked (handle, phone)',fSum:'How much money passed through, if known (₸)',
+what:['my bank card','access to my banking app','an SMS code from the bank','my digital signature (EDS)','an account opened at their request'],
+draft:(o)=>`I, ${o.name||'_______'}, report that on ${o.date||'_______'}, at the request of an unknown person (${o.who||'_______'}), I gave third parties ${o.what}. My account is with ${o.bank||'_______'}. Third-party money may have passed through my account${o.sum?` (about ${o.sum} ₸)`:''}.\n\nI do not want to take part in illegal operations. I ask you to block operations on the account and register this report. I am ready to provide the chat history and help identify the organisers.\n\nDate: ${o.today}\nSignature: ________`,
+draftNote:'This is a convenience draft, not a legal document. Check it with a lawyer.',
+learnH:'Five minutes that keep you out of court',learnLead:'Five short cards and a 7-question quiz. At the end you get a certificate to show your advisor.',
+lessons:[['What is a money mule','A person whose account or card fraudsters use to move stolen money. The victim’s money lands with you, you send it on — and you are the one left in the chain.'],['How they recruit','Ads in Telegram and social media: “no experience”, “1–2 hours a day”, “you only need a card”. Also “renting” your card, business or digital signature, P2P “arbitrage” and a “friend” asking you to receive a transfer.'],['What you risk','Art. 232-1: from a fine to 7 years. Courts can order you to repay the victim: two 19-year-old students in Kostanay region were each ordered to pay over 9 million tenge. Banks block mule accounts.'],['How to say no','A short “no”, no explanations. Don’t send photos of your card, documents or codes. Block the account, take a screenshot, warn your group chat.'],['If you’re already in','Block access, call your bank and report to the police yourself (102). Reporting voluntarily may exempt you from liability.']],
+qTitle:n=>`Quiz: ${n} questions`,qIntro:'Test yourself after the cards. Each answer comes with an explanation.',qStart:'Start quiz',qNext:'Next',qOf:(i,n)=>`Question ${i} of ${n}`,qRes:(s,n)=>`Your score: ${s} of ${n}`,qName:'Your name for the certificate',qCert:'Get certificate',qAgain:'Try again',qRight:'Correct.',qWrong:'Not quite.',certT:'SaqBol certificate',certL:'completed the course “How not to become a money mule”',certScore:(s,n,d)=>`Quiz score: ${s}/${n} · ${d}`,
+quiz:[['An acquaintance asks you to receive a transfer “for an hour” and send it straight on. This is…',['Just helping a friend','Possibly taking part in a mule scheme','Legal if under 100,000 ₸'],1,'Passing someone else’s money through your card is a sign of muling, even if a friend asks.'],['Ad: “1–2 hours a day, no experience, only a Kaspi card needed, 3% of each transfer”. How many red flags?',['None','One','Almost the whole ad is red flags'],2,'Easy money, “only a card” and a percentage per transfer — three classic signs at once.'],['Which of these can you share with a stranger?',['An SMS code from the bank','Your digital signature password','None of these'],2,'Codes, passwords and your digital signature are keys to your money and identity. Neither a bank nor an employer asks for them.'],['Since when has Article 232-1 on money mules been in force in Kazakhstan?',['Since 16 September 2025','Since 1 January 2024','There is no such article'],0,'The article has applied since 16 September 2025: from a fine up to 7 years in prison.'],['“If the bank asks, say it’s a gift from a friend.” What does that mean?',['The employer cares about you','You’re being taught to deceive the bank because the scheme is illegal','That’s what the law requires'],1,'An honest employer never needs you to hide anything from your bank.'],['You realise someone else’s money passed through your card. What first?',['Delete the chat and stay quiet','Block access, call the bank and report to the police','Send the money back to the curator'],1,'Acting fast and reporting voluntarily reduce the consequences. The chat is your evidence.'],['Besides criminal charges, what else does a mule risk?',['Nothing','A court can order them to repay stolen money, and the bank can block their accounts','Only their reputation in the chat'],1,'Courts recover victims’ money from mules, and banks blacklist them.']],
+campusH:'University panel: see where students are being targeted',campusLead:'The university gets anonymised statistics: how many offers students checked, which schemes are most common, who completed the course. No message texts, no personal data.',demo:'Demo data: how the panel will look during a pilot',
+kpis:[['412','offers checked'],['31%','high risk'],['268','students completed the course'],['6.1 / 7','average quiz score']],weeksH:'Checks per week',weekL:'W',schemesH:'Schemes found most often',
+schemes:[['Money through you for a %',38],['Access to card or account',27],['Crypto and P2P',15],['Company, account, SIM in your name',9],['Cash withdrawal',6],['Other',5]],
+pilotH:'Launch at a university in 2 weeks',pilot:[['Link and QR code','In class chats, on campus screens and in Moodle.'],['Course in first-year orientation','5 minutes in the first 15 days, certificate goes to the advisor.'],['Advisor panel','Once a week: spikes in checks and new schemes.'],['Report after a month','How many checks and flags, and how much knowledge grew.']],
+whyH:'Why universities need this now',whyP:'A parliamentary inquiry (October 2026) proposed explaining the risks of “selling” accounts to first-year students in their first 15 days and setting up information sharing between banks, police and universities. By the same data, of 214 suspects in completed mule cases, 159 were aged 18–29.',whySrc:'Source: parliamentary inquiry by D. Dildabek, Newtimes.kz, 07.10.2026.',
+foot:'SaqBol (“Saq bol” means “be careful” in Kazakh) — a prototype for ORTAQ 2026. Author: Abay Kenzhetay, KIMEP University. Not legal advice.',src:'Sources: Ministry of Internal Affairs, Financial Monitoring Agency, Prosecutor General’s Office, Supreme Court, National Bank of Kazakhstan (2025–2026).'}};
+
+const SAMPLES={
+ru:['Подработка для студентов 18+! Без опыта, 1–2 часа в день с телефона. Нужна только твоя карта Kaspi: принимаешь переводы и переводишь дальше на указанные реквизиты, 3% с каждого перевода — до 40 000 ₸ в день. Всё легально. Если банк спросит — скажи, что это от друзей. Пиши в Telegram @fast_job_kz, места ограничены!','Ищем партнёров в P2P-арбитраж USDT. Доход от 15 000 ₸ в день, обучение бесплатно. Нужен свой счёт в банке, остальное объяснит куратор. Пиши в лс.','Оформим ИП на твоё имя, всё сделаем сами. Тебе — 50 000 ₸ в месяц просто так. Нужна только ЭЦП и доступ к приложению банка. Никому не говори, это конфиденциально.','Кофейня на Абая ищет бариста-студента. График 2/2, оплата 8 000 ₸ за смену плюс чаевые. Официальное оформление по трудовому договору, обучение на месте. Собеседование в кофейне, пр. Абая 52.'],
+kk:['Студенттерге оңай табыс! Күніне 1–2 сағат, тәжірибесіз. Тек Kaspi картаң керек: аударымдарды қабылдап, көрсетілген деректемелерге жібересің, әр аударымнан 3%. Банк сұраса — досымнан деп айт. Ешкімге айтпа. Telegram: @tez_aqsha_kz','USDT P2P-арбитражға серіктес іздейміз. Күніне 15 000 ₸-ден табыс, оқыту тегін. Банкте өз шотың болса жеткілікті, қалғанын куратор түсіндіреді. Жеке хатқа жаз.','Сенің атыңа ЖК ашып береміз, бәрін өзіміз істейміз. Саған айына 50 000 ₸, жай ғана. Тек ЭЦҚ мен банк қосымшасына кіру мүмкіндігі керек. Ешкімге айтпа, бұл құпия.','Абай даңғылындағы кофеханаға студент-бариста керек. Кесте 2/2, ауысымына 8 000 ₸ және шайпұл. Еңбек шарты бойынша ресми рәсімдеу, орнында оқыту. Сұхбат кофеханада, Абай даңғылы 52.'],
+en:['Side job for students 18+! No experience, 1–2 hours a day from your phone. You only need your bank card: receive transfers and forward them to the details we send, 3% commission per transfer — up to 40,000 ₸ a day. If the bank asks, say it’s a gift from friends. DM @fast_job_kz on Telegram, limited spots!','Looking for partners in USDT P2P arbitrage. Income from 15,000 ₸ a day, free training. You just need your own bank account, the curator explains the rest. DM me.','We’ll register a company in your name and do everything ourselves. You get 50,000 ₸ a month for nothing. We only need your digital signature and access to your banking app. Don’t tell anyone, it’s confidential.','Coffee shop on Abay Ave is hiring a student barista. 2/2 shifts, 8,000 ₸ per shift plus tips. Official employment contract, on-site training. Interview at the café, 52 Abay Ave.']};
+
+/* ---- Risk engine: explainable weighted indicators ---- */
+const W='(?:\\S+\\s+)';
+const R=(s)=>new RegExp(s.replace(/~(\d)/g,(m,n)=>W+'{0,'+n+'}?'),'giu');
+const CATS={access:{cap:45,sev:'hi'},transit:{cap:45,sev:'hi'},crypto:{cap:25,sev:'hi'},cash:{cap:25,sev:'hi'},register:{cap:30,sev:'hi'},banklie:{cap:30,sev:'hi'},easy:{cap:15,sev:'md'},pressure:{cap:10,sev:'md'},anon:{cap:8,sev:'md'},youth:{cap:4,sev:'md'},safe:{cap:15,sev:'ok'}};
+const IND=[
+{c:'access',w:35,min:50,r:['(?:перед[аеиоуя]\\S*|сда[ейюя]\\S*|сдат\\S*|отда[йвт]\\S*|одолж\\S*|прода[йжт]\\S*|аренд\\S*)\\s+~3(?:карт|сч[её]т|kaspi|каспи|halyk|халык|банкинг|доступ|реквизит)\\S*','(?:карт\\S*|сч[её]т\\S*)\\s+~2(?:в\\s+аренду|аренд\\S*|на\\s+время|передат\\S*|сдат\\S*)','карта\\S*\\s+~1(?:бер\\S*|жалға|сат\\S*)','шот\\S*\\s+~1(?:бер\\S*|жалға|сат\\S*)','(?:rent|lend|sell|give|share|hand\\s+over)\\s+~2(?:bank\\s+)?(?:card|account|login|online\\s+banking|banking\\s+app)']},
+{c:'access',w:15,r:['(?:нуж\\S*|требу\\S*|понадоб\\S*)\\s+~3(?:карт[аыуе]|сч[её]т)\\S*','на\\s+(?:сво|тво|ваш)\\S*\\s+(?:карт|сч[её]т)\\S*','карта\\S*\\s+керек','шот\\S*\\s+~1(?:керек|болса)','(?:only|just)\\s+need\\s+~2(?:card|account)','need\\s+your\\s+(?:own\\s+)?(?:bank\\s+)?(?:card|account)','(?:on|to|via)\\s+your\\s+(?:bank\\s+)?(?:card|account)']},
+{c:'access',w:30,r:['(?:смс|sms)[\\s-]*код\\S*','код\\S*\\s+~1из\\s+(?:смс|sms)','(?:sms|verification|one[\\s-]time)\\s+code']},
+{c:'access',w:30,min:50,r:['(?:продикт|назов|назвать|сообщ|скаж|скин|отправ)\\S*\\s+~2код\\S*','код\\S*\\s+~1(?:айт|жібер|бер)\\S*','(?:tell|give|send|read)\\s+~2(?:the\\s+)?code']},
+{c:'access',w:15,r:['парол\\S*','логин\\S*','құпия\\s*сөз\\S*','password','login\\s+details']},
+{c:'access',w:15,r:['эцп','эцқ','электронн\\S*\\s+цифров\\S*\\s+подпис\\S*','digital\\s+signature']},
+{c:'access',w:30,r:['(?:перед|отда|дай|дать|отправ|скин|нуж|тво|ваш)\\S*\\s+~2(?:эцп|эцқ)','тек\\s+~1(?:эцп|эцқ)','(?:эцп|эцқ)\\S*\\s+~2(?:и|мен)\\s+~3(?:парол|құпия|доступ|кіру)\\S*','(?:need|send|give|share)\\s+~2digital\\s+signature']},
+{c:'access',w:30,r:['доступ\\S*\\s+(?:к|в)\\s+~2(?:kaspi|каспи|halyk|халык|банк|приложени|онлайн|сч[её]т|карт)\\S*','қосымша\\S*\\s+~1(?:кіру|қолжетім)\\S*','access\\s+to\\s+~2(?:banking|bank|app|account)']},
+{c:'access',w:25,r:['(?:оформ\\S*|откр\\S*|завед\\S*)\\s+~3(?:карт\\S*|сч[её]т\\S*)\\s+~2на\\s+(?:себя|сво[её]\\s+имя|тво[её]\\s+имя|тебя)']},
+{c:'transit',w:25,r:['(?:принима\\S*|принят\\S*|приним\\S*|получа\\S*|получит\\S*)\\s+~2(?:перевод|плат[её]ж|деньг|средств|поступлени)\\S*','аударым\\S*\\s+~2(?:қабылда\\S*|ал\\S*)','ақша\\S*\\s+~2қабылда\\S*','(?:receive|accept)\\s+~2(?:transfers?|payments?|money|funds)']},
+{c:'transit',w:25,min:45,r:['(?:принять|прими|принимать|принимаешь|получить|получи)\\s+~5(?:и|а\\s+потом|потом)\\s+~1(?:скин|перекин|перевед|переве|отправ|верн)\\S*','(?:receive|accept|take|get)\\s+~5(?:and|then)\\s+~1(?:send|forward|transfer|pass|return)\\S*','send\\s+it\\s+back','қабылдап\\S*\\s+~2(?:жібер|аудар|қайтар)\\S*']},
+{c:'transit',w:25,r:['(?:переводи\\S*|перевест\\S*|перекид\\S*|отправля\\S*|отправ\\S*|скидыва\\S*)\\s+~3(?:дальше|на\\s+друг\\S*|на\\s+указанн\\S*|по\\s+реквизит\\S*|на\\s+реквизит\\S*|куратор\\S*)','(?:деректеме|реквизит)\\S*\\s+~2(?:жібер|аудар)\\S*','әрі\\s+қарай\\s+(?:жібер|аудар)\\S*','forward\\s+~2(?:them|it|money|funds|transfers?)']},
+{c:'transit',w:25,r:['(?:\\d+(?:[.,]\\d+)?\\s*%|процент\\S*)\\s+~2(?:с|от|за)\\s+~1(?:перевод|сумм|транзакц|оборот|операц|кажд)\\S*','за\\s+кажд\\S*\\s+(?:перевод|транзакц|операц|плат[её]ж)\\S*','әр\\s+(?:аударым|транзакция|операция)\\S*','\\d+(?:[.,]\\d+)?\\s*%\\s+~2(?:of|per|from|on)\\s+~1(?:each|every|transfers?|transactions?|amount|payments?)','commission\\s+per','per\\s+transfer']},
+{c:'transit',w:25,r:['обнал\\S*','прогон\\S*','отмыв\\S*','(?:финансов\\S*|плат[её]жн\\S*)\\s+агент\\S*','оператор\\S*\\s+(?:по\\s+)?(?:при[её]м\\S*\\s+)?(?:плат[её]ж|перевод)\\S*','процессинг\\S*','(?:payment|financial|money)\\s+(?:agent|mule)']},
+{c:'crypto',w:18,r:['p2p','п2п','usdt','tether','trc[\\s-]?20','binance','bybit','бинанс','байбит','криптовалют\\S*','крипт[ауеоы]\\S*','crypto\\S*','bitcoin','биткоин\\S*','обменник\\S*']},
+{c:'crypto',w:8,r:['арбитраж\\S*','arbitrage']},
+{c:'cash',w:20,r:['(?:сним\\S*|снят\\S*|обналич\\S*)\\s+~2(?:наличн|деньг|кэш)\\S*','наличн\\S*\\s+~2(?:курьер|передат|отда)\\S*','курьер\\S*\\s+~2(?:наличн|деньг)\\S*','қолма-қол\\s+(?:ақша\\S*\\s+)?(?:шеш|бер)\\S*','ақша\\S*\\s+шеш\\S*','withdraw\\s+~2cash','cash\\s+~2courier','courier\\s+~2cash']},
+{c:'register',w:25,min:50,r:['(?:оформ\\S*|откр\\S*|зарегистр\\S*|регистр\\S*)\\s+~2(?:ип|тоо|сим\\S*|sim\\S*|номер\\S*)\\s+~2на\\s+(?:себя|тво[её]\\s+имя|сво[её]\\s+имя|тебя)','(?:^|[^а-яәғқңөұүһі])(?:ип|тоо)\\s+на\\s+(?:тво[её]|сво[её]|ваш[еи]?)\\s+имя','(?:атыңа|атыңызға|атыма)\\s+~1(?:жк|шот|сим\\S*|sim\\S*|карта\\S*)','(?:жк|шот)\\S*\\s+аш\\S*\\s+бер\\S*','(?:register|open|set\\s+up)\\s+~2(?:company|business|account|sim)\\s+~1in\\s+your\\s+name','in\\s+your\\s+name']},
+{c:'banklie',w:25,min:50,r:['если\\s+~1(?:банк\\S*|сотрудник\\S*\\s+банка)\\s+~1(?:спрос|позвон|заблок)\\S*','банк\\S*\\s+~1сұра\\S*','if\\s+the\\s+bank\\s+(?:asks|calls)']},
+{c:'banklie',w:20,r:['скажи\\S*\\s+~2(?:что\\s+)?(?:это\\s+)?(?:подар\\S*|от\\s+друз\\S*|сво[ия]\\s+деньг\\S*|долг\\S*)','удал\\S*\\s+~1(?:переписк|сообщени|чат|истори)\\S*','(?:сыйлық|досым\\S*)\\s+~1деп\\s+айт\\S*','хат\\S*\\s+~1өшір\\S*','say\\s+(?:it\'?s|it\\s+is)\\s+(?:a\\s+)?(?:gift|loan|from)','delete\\s+(?:the\\s+)?(?:chat|messages)']},
+{c:'easy',w:10,r:['л[её]гк\\S*\\s+(?:заработ|деньг|доход)\\S*','быстр\\S*\\s+(?:заработ|деньг|доход)\\S*','пассивн\\S*\\s+доход\\S*','оңай\\s+(?:табыс|ақша)\\S*','тез\\s+(?:табыс|ақша)\\S*','easy\\s+money','quick\\s+money','fast\\s+money','passive\\s+income']},
+{c:'easy',w:8,r:['без\\s+(?:опыта|вложени\\S*|навык\\S*|усили\\S*)','просто\\s+так','ничего\\s+делать\\s+не\\s+(?:нужно|надо)','тәжірибесіз','жай\\s+ғана','no\\s+experience','for\\s+nothing']},
+{c:'easy',w:8,r:['\\d[\\d\\s.,]*\\s*(?:тг|тенге|₸|тыс\\S*|k|к)\\s+~1(?:в|за)\\s+(?:день|сутки|час)','күніне\\s+\\d','тәулігіне\\s+\\d','\\d[\\d,.\\s]*\\s*(?:₸|tenge|kzt|\\$)\\s+~1(?:a|per)\\s+day']},
+{c:'easy',w:6,r:['\\d+\\s*(?:-|–|—|до)\\s*\\d+\\s*час\\S*\\s+в\\s+день','с\\s+телефона']},
+{c:'pressure',w:8,r:['никому\\s+не\\s+(?:говор|рассказ|сообщ)\\S*','конфиденциальн\\S*','срочно','только\\s+сегодня','места\\s+ограничен\\S*','ешкімге\\s+айтпа\\S*','құпия(?!\\s*сөз)','тек\\s+бүгін','don\'?t\\s+tell\\s+(?:anyone|anybody|your)','confidential','urgent\\S*','today\\s+only','limited\\s+(?:spots|places)']},
+{c:'anon',w:6,r:['(?:пиши|пишите|напиши)\\S*\\s+~2(?:в\\s+)?(?:лс|личк\\S*|личн\\S*|телеграм\\S*|telegram|директ|direct|whatsapp|ватсап)','в\\s+лс','жеке\\s+хат\\S*','dm\\s+me','(?:^|\\s)dm\\s','direct\\s+message','telegram\\S*']},
+{c:'anon',w:4,r:['@[a-z0-9_]{4,}','t\\.me/\\S+']},
+{c:'anon',w:5,r:['куратор\\S*','curator']},
+{c:'youth',w:4,r:['студент\\S*','18\\s*\\+','от\\s+18\\s+лет','18\\s+жас\\S*','student\\S*']},
+{c:'safe',w:10,r:['трудов\\S*\\s+договор\\S*','официальн\\S*\\s+(?:оформлени|трудоустройств)\\S*','еңбек\\s+шарт\\S*','ресми\\s+(?:рәсімде|жұмысқа)\\S*','employment\\s+contract','official\\s+employment']},
+{c:'safe',w:5,r:['собеседовани\\S*\\s+~1(?:в\\s+офисе|по\\s+адресу|в\\s+кофейн\\S*|в\\s+магазин\\S*)','сұхбат\\S*\\s+~1(?:кеңсе|мекенжай|кофехана)\\S*','interview\\s+at']},
+{c:'safe',w:10,r:['кешб[еэ]к\\S*','cashback']}
+].map((x,i)=>({...x,id:i,re:x.r.map(R)}));
+
+function norm(s){return s.toLowerCase().replace(/ё/g,'е').replace(/[’`ʼ]/g,"'")}
+function analyze(text){
+ const t=norm(text.slice(0,4000));const found={};const spans=[];
+ for(const ind of IND){let hit=false;for(const re of ind.re){re.lastIndex=0;for(const m of t.matchAll(re)){let s=m.index,e=s+m[0].length;while(s<e&&/[\s.,!?;:(]/.test(t[s]))s++;while(e>s&&/[\s.,!?;:)]/.test(t[e-1]))e--;if(e<=s)continue;hit=true;spans.push({s,e,c:ind.c});}}if(hit)(found[ind.c]=found[ind.c]||[]).push(ind);}
+ let raw=0;const cats=[];
+ for(const c in found){if(c==='safe')continue;const v=Math.min(CATS[c].cap,found[c].reduce((a,i)=>a+i.w,0));raw+=v;cats.push({c,v});}
+ const strong=['access','transit','cash','register','banklie'].some(c=>found[c]);
+ const soft=['easy','pressure','anon','youth'].some(c=>found[c]);
+ const bonus=[];
+ if(strong&&soft){raw+=10;bonus.push('combo');}
+ if(found.access&&found.transit){raw+=10;bonus.push('pair');}
+ const safe=found.safe?Math.min(CATS.safe.cap,found.safe.reduce((a,i)=>a+i.w,0)):0;
+ const floor=(found.banklie||(found.access&&found.access.some(i=>i.w>=30)))?45:0;
+ let score=Math.max(raw-safe,Math.min(raw,floor));const mins=Object.values(found).flat().map(i=>i.min||0);score=Math.max(score,...mins,0);score=Math.max(0,Math.min(100,Math.round(score)));
+ if(safe)cats.push({c:'safe',v:-safe});
+ cats.sort((a,b)=>b.v-a.v);
+ const level=score<20?'low':score<45?'sus':score<75?'high':'crit';
+ return {score,level,cats,spans,text:t,bonus};
+}
+window.SaqBol={analyze,count:IND.length};
+
+/* ---- UI ---- */
+let lang='ru';try{const l=localStorage.getItem('saqbol-lang');if(l&&T[l])lang=l}catch(e){}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let last=null,sampleFn=null;
+
+function renderNav(){
+ const cur=(location.hash||'#check').slice(1);
+ const items=PAGES.map(p=>`<a href="#${p}"${p===cur?' aria-current="page"':''}>${ICON[p]}<span>${esc(T[lang].nav[p])}</span></a>`).join('');
+ $('nav').innerHTML=items;$('tabbar').innerHTML=items;
+}
+function route(){
+ let cur=(location.hash||'#check').slice(1);if(!PAGES.includes(cur))cur='check';
+ for(const p of PAGES)$(p).classList.toggle('on',p===cur);
+ renderNav();
+}
+function applyLang(){
+ const L=T[lang];document.documentElement.lang=lang==='kk'?'kk':lang;
+ document.querySelectorAll('[data-t]').forEach(el=>{const v=L[el.dataset.t];if(typeof v==='string')el.textContent=v});
+ document.querySelectorAll('.langs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
+ $('msg').placeholder=L.placeholder;
+ $('samples').innerHTML=`<span class="note" style="margin:0;align-self:center">${esc(L.samplesL)}</span>`+L.samples.map((s,i)=>`<button type="button" class="chip" data-s="${i}">${esc(s)}</button>`).join('');
+ $('engineNote').textContent=L.engine(IND.length);
+ $('reply').textContent=L.reply;
+ $('helpSteps').innerHTML=L.help.map(h=>`<li><div><b>${esc(h[0])}</b><span>${esc(h[1])}</span></div></li>`).join('');
+ $('contacts').innerHTML=L.contacts.map(c=>`<div>${c[2]?`<a href="${c[2]}" target="_blank" rel="noopener"><b>${esc(c[0])}</b></a>`:`<b>${esc(c[0])}</b>`}<span class="note" style="margin:0">${esc(c[1])}</span></div>`).join('');
+ const wsel=$('fWhat'),wi=wsel.selectedIndex>0?wsel.selectedIndex:0;wsel.innerHTML=L.what.map((w,i)=>`<option value="${i}">${esc(w)}</option>`).join('');wsel.selectedIndex=wi;
+ $('lessons').innerHTML=L.lessons.map(x=>`<div class="card"><h3>${esc(x[0])}</h3><p>${esc(x[1])}</p></div>`).join('');
+ $('kpis').innerHTML=L.kpis.map(k=>`<div><b>${esc(k[0])}</b><span>${esc(k[1])}</span></div>`).join('');
+ const wk=[18,26,31,44,52,61,83,97],mx=Math.max(...wk);
+ $('weeks').innerHTML=wk.map((v,i)=>`<div><b>${v}</b><i style="height:${Math.round(v/mx*100)}%"></i>${esc(L.weekL)}${i+1}</div>`).join('');
+ $('schemes').innerHTML=L.schemes.map(s=>`<div class="hb"><span>${esc(s[0])}</span><div class="tr"><i style="width:${s[1]/38*100}%"></i></div><b>${s[1]}%</b></div>`).join('');
+ $('pilot').innerHTML=L.pilot.map(h=>`<li><div><b>${esc(h[0])}</b><span>${esc(h[1])}</span></div></li>`).join('');
+ renderNav();renderDraft();quizRender();if(last)renderResult(last);
+ $('aiOut').textContent='';
+}
+function marked(res,src){
+ const sp=res.spans.slice().sort((a,b)=>a.s-b.s||b.e-a.e);const rank={hi:3,md:2,ok:1};const merged=[];
+ for(const x of sp){const sev=CATS[x.c].sev;const p=merged[merged.length-1];if(p&&x.s<p.e){p.e=Math.max(p.e,x.e);if(rank[sev]>rank[p.sev])p.sev=sev}else merged.push({s:x.s,e:x.e,sev})}
+ let out='',pos=0;for(const m of merged){out+=esc(src.slice(pos,m.s))+`<mark class="${m.sev}">`+esc(src.slice(m.s,m.e))+'</mark>';pos=m.e}
+ return out+esc(src.slice(pos));
+}
+function renderResult(res){
+ const L=T[lang],orig=$('msg').value,src=norm(orig).length===orig.length?orig:res.text;
+ $('score').textContent=res.score;
+ const colors={low:'var(--green)',sus:'var(--amber)',high:'var(--red)',crit:'var(--red)'};
+ const arc=$('arc');arc.style.stroke=colors[res.level];arc.style.strokeDashoffset=String(100-Math.max(res.score,1));
+ const v=$('verdict');v.className='verdict lvl-'+res.level;v.querySelector('b').textContent=L.levels[res.level][0];v.querySelector('span').textContent=L.levels[res.level][1];
+ $('marked').innerHTML=orig.trim()?marked(res,src):`<span class="note">${esc(L.placeholder)}</span>`;
+ const fl=$('flags');
+ if(!res.cats.length){fl.innerHTML=`<li><span class="dot ok"></span><b>${esc(L.noFlags)}</b><span></span></li>`}
+ else fl.innerHTML=res.cats.map(x=>{const q=[...new Set(res.spans.filter(s=>s.c===x.c).map(s=>src.slice(s.s,s.e)))].slice(0,3);return `<li><span class="dot ${CATS[x.c].sev}"></span><b>${esc(L.cats[x.c][0])}</b><span class="pts">${x.v>0?'+':''}${x.v}</span><p>${esc(L.cats[x.c][1])}</p><div class="quote">${q.map(s=>`<q>${esc(s)}</q>`).join('')}</div></li>`}).join('');
+ const bad=res.level!=='low';
+ $('todo').innerHTML=(bad?L.todo.bad:L.todo.ok).map(s=>`<li><div><span style="color:var(--ink)">${esc(s)}</span></div></li>`).join('');
+}
+function run(){const t=$('msg').value;last=analyze(t);renderResult(last);$('aiOut').textContent=''}
+
+function renderDraft(){
+ const L=T[lang],d=$('fDate').value;let ds='';if(d){const [y,m,dd]=d.split('-');ds=`${dd}.${m}.${y}`}
+ const now=new Date(),today=`${String(now.getDate()).padStart(2,'0')}.${String(now.getMonth()+1).padStart(2,'0')}.${now.getFullYear()}`;
+ const sum=$('fSum').value.replace(/[^\d\s]/g,'').trim();
+ $('draft').textContent=L.draft({name:$('fName').value.trim(),bank:$('fBank').value.trim(),date:ds,what:L.what[$('fWhat').selectedIndex]||L.what[0],who:$('fWho').value.trim(),sum,today});
+}
+
+/* ---- Quiz ---- */
+let qs={i:-1,score:0,answered:false,name:''};
+function quizRender(){
+ const L=T[lang],Q=L.quiz,box=$('quiz');
+ if(qs.i<0){box.innerHTML=`<h3>${esc(L.qTitle(Q.length))}</h3><p class="note" style="margin-top:0">${esc(L.qIntro)}</p><button class="btn" type="button" id="qGo">${esc(L.qStart)}</button>`;$('qGo').onclick=()=>{qs={i:0,score:0,answered:false,name:qs.name};quizRender()};return}
+ if(qs.i>=Q.length){
+  const now=new Date(),d=`${String(now.getDate()).padStart(2,'0')}.${String(now.getMonth()+1).padStart(2,'0')}.${now.getFullYear()}`;
+  box.innerHTML=`<h3>${esc(L.qRes(qs.score,Q.length))}</h3><label for="qName">${esc(L.qName)}</label><div class="row"><input type="text" id="qName" style="flex:1 1 14em" value="${esc(qs.name)}"><button class="btn" type="button" id="qCert">${esc(L.qCert)}</button></div><div id="certBox"></div><div class="row" style="margin-top:12px"><button class="btn ghost" type="button" id="qAgain">${esc(L.qAgain)}</button></div>`;
+  const mk=()=>{qs.name=$('qName').value.trim();if(!qs.name){$('qName').focus();return}$('certBox').innerHTML=`<div class="cert"><div class="brand">${esc(L.certT)}</div><big>${esc(qs.name)}</big><div>${esc(L.certL)}</div><p class="note" style="margin:8px 0 0">${esc(L.certScore(qs.score,Q.length,d))}</p></div>`};
+  $('qCert').onclick=mk;if(qs.name)mk();
+  $('qAgain').onclick=()=>{qs={i:0,score:0,answered:false,name:qs.name};quizRender()};return}
+ const q=Q[qs.i];
+ box.innerHTML=`<div class="note" style="margin:0 0 6px">${esc(L.qOf(qs.i+1,Q.length))}</div><div class="qbar"><i style="width:${qs.i/Q.length*100}%"></i></div><h3>${esc(q[0])}</h3>${q[1].map((o,j)=>`<button type="button" class="qopt" data-j="${j}">${esc(o)}</button>`).join('')}<p id="qFb" class="mt" style="margin-top:12px"></p><button class="btn" type="button" id="qNext" style="display:none">${esc(L.qNext)}</button>`;
+ box.querySelectorAll('.qopt').forEach(b=>b.onclick=()=>{if(qs.answered)return;qs.answered=true;const j=+b.dataset.j,ok=j===q[2];if(ok)qs.score++;box.querySelectorAll('.qopt').forEach(x=>{const k=+x.dataset.j;if(k===q[2])x.classList.add('right');else if(k===j)x.classList.add('wrong')});const fb=$('qFb');fb.textContent='';const s=document.createElement('b');s.textContent=(ok?L.qRight:L.qWrong)+' ';fb.append(s,document.createTextNode(q[3]));$('qNext').style.display='inline-block';$('qNext').focus()});
+ $('qNext').onclick=()=>{qs.i++;qs.answered=false;quizRender()};
+}
+
+/* ---- AI second opinion (only where the Claude page runtime offers it) ---- */
+async function aiRun(){
+ const L=T[lang],out=$('aiOut'),text=$('msg').value.trim();if(!text||!sampleFn)return;
+ out.textContent=L.aiWait;const btn=$('aiGo');btn.disabled=true;
+ const res=last||analyze(text);const names={ru:'Russian',kk:'Kazakh',en:'English'};
+ const prompt=`You are SaqBol, a careful assistant that helps university students in Kazakhstan recognise money-mule ("dropper") recruitment. Context: Article 232-1 of the Criminal Code of Kazakhstan (in force since 16 September 2025) criminalises giving third parties access to a bank account, payment card or identification tool, and making transfers for a reward; penalties range from a fine to 7 years in prison. A rule-based pre-check gave a risk score of ${res.score}/100 with these groups: ${res.cats.map(c=>c.c).join(', ')||'none'}.\nAnalyse the message between the markers. Reply in ${names[lang]} with JSON only, no other text: {"risk": integer 0-100, "verdict": "one short sentence", "flags": [{"quote": "exact short quote from the message", "why": "one sentence"}], "advice": ["2 to 4 short practical steps"], "reply": "a short polite refusal the student can send"}. If the message looks like a normal job, say so.\n<<<\n${text.slice(0,3000)}\n>>>`;
+ try{
+  let data=null;
+  if(typeof sampleFn.json==='function'){data=await sampleFn.json(prompt,{modelTier:'quick'})}
+  else{const r=await sampleFn(prompt,{modelTier:'quick'});const s=r.text||'';data=JSON.parse(s.slice(s.indexOf('{'),s.lastIndexOf('}')+1))}
+  out.textContent='';
+  const h=document.createElement('p');const b=document.createElement('b');b.textContent=`${L.aiRisk}: ${Math.max(0,Math.min(100,parseInt(data.risk,10)||0))}/100. `;h.append(b,document.createTextNode(String(data.verdict||'')));out.append(h);
+  if(Array.isArray(data.flags)&&data.flags.length){const ul=document.createElement('ul');for(const f of data.flags.slice(0,6)){const li=document.createElement('li');const q=document.createElement('q');q.textContent=String(f.quote||'');li.append(q,document.createTextNode(' — '+String(f.why||'')));ul.append(li)}out.append(ul)}
+  if(Array.isArray(data.advice)&&data.advice.length){const p=document.createElement('p');p.className='mt';p.style.marginTop='12px';const bb=document.createElement('b');bb.textContent=L.aiAdvice;p.append(bb);out.append(p);const ul=document.createElement('ul');for(const a of data.advice.slice(0,4)){const li=document.createElement('li');li.textContent=String(a);ul.append(li)}out.append(ul)}
+  if(data.reply){const p=document.createElement('p');p.className='mt';p.style.marginTop='12px';const bb=document.createElement('b');bb.textContent=L.aiReply+': ';p.append(bb,document.createTextNode(String(data.reply)));out.append(p)}
+ }catch(e){out.textContent=e&&e.code==='not_granted'?'':L.aiErr;if(e&&e.code==='not_granted')$('aiBox').classList.remove('on')}
+ btn.disabled=false;
+}
+
+/* ---- events ---- */
+const ticks=$('ticks');ticks.innerHTML=[20,45,75].map(v=>{const a=Math.PI*(1-v/100),x1=120+111*Math.cos(a),y1=120-111*Math.sin(a),x2=120+89*Math.cos(a),y2=120-89*Math.sin(a);return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/>`}).join('');
+document.querySelector('.langs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lang=b.dataset.lang;try{localStorage.setItem('saqbol-lang',lang)}catch(x){}const idx=SAMPLES.ru.indexOf($('msg').value);if(idx<0){for(const k in SAMPLES){const j=SAMPLES[k].indexOf($('msg').value);if(j>=0){$('msg').value=SAMPLES[lang][j];break}}}else $('msg').value=SAMPLES[lang][idx];applyLang();run()});
+$('samples').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;$('msg').value=SAMPLES[lang][+b.dataset.s];run()});
+$('go').addEventListener('click',run);
+$('clr').addEventListener('click',()=>{$('msg').value='';run();$('msg').focus()});
+$('msg').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey))run()});
+let tmr;$('msg').addEventListener('input',()=>{clearTimeout(tmr);tmr=setTimeout(run,350)});
+['fName','fBank','fDate','fWhat','fWho','fSum'].forEach(id=>$(id).addEventListener('input',renderDraft));
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;const txt=$(b.dataset.copy).textContent;const L=T[lang];try{await navigator.clipboard.writeText(txt);b.textContent=L.copied}catch(x){const r=document.createRange();r.selectNodeContents($(b.dataset.copy));const s=getSelection();s.removeAllRanges();s.addRange(r)}setTimeout(()=>{b.textContent=T[lang].copy},1600)});
+$('aiGo').addEventListener('click',aiRun);
+window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
+const dd=new Date(Date.now()-3*864e5);$('fDate').value=`${dd.getFullYear()}-${String(dd.getMonth()+1).padStart(2,'0')}-${String(dd.getDate()).padStart(2,'0')}`;
+$('msg').value=SAMPLES[lang][0];
+applyLang();route();run();
+(async()=>{try{if(window.claude&&typeof window.claude.use==='function'){const s=await window.claude.use('sample');if(s){sampleFn=s;$('aiBox').classList.add('on')}}}catch(e){}})();
+}
+</script>
+</body>
+</html>
